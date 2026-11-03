@@ -1,0 +1,21 @@
+// Sintaxe provisória: exemplo sem erros léxicos.
+circuito exemplo_and {
+    porta AND {
+        entrada a;
+        entrada b;
+        saida s;
+        tabela {
+            0, 0 -> 0;
+            0, 1 -> 0;
+            1, 0 -> 0;
+            1, 1 -> 1;
+        }
+    }
+    entrada x = 1;
+    entrada y = 0;
+    porta g tipo AND;
+    conectar x -> g.a;
+    conectar y -> g.b;
+    saida resultado origem g.s;
+    imprimir "Porta AND";
+}

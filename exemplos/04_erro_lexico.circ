@@ -1,0 +1,4 @@
+circuito erro {
+    entrada x = @1; // Erro no @; o número seguinte deve ser reconhecido.
+    imprimir "O lexer continua";
+}

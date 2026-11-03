@@ -1,0 +1,250 @@
+LEIA-ME — DIVISÃO DO TRABALHO E PRÓXIMOS PASSOS
+================================================
+
+Este diretório contém a entrega léxica de Luis. As tarefas abaixo descrevem
+as responsabilidades dos colegas; podem existir avanços nas pastas deles.
+
+ANA PAULA — GRAMÁTICA, PARSER E AST
+1. Confirmar com o grupo a sintaxe: palavras, delimitadores, definição e
+   instância de portas, tabelas, origem, índices e repetição.
+2. Documentar a gramática livre de contexto (GLC/EBNF).
+3. Criar parser.py usando PLY yacc e importar tokens e build_lexer de lexer.py.
+4. Implementar produções para circuito, portas, entradas, saídas, conexões,
+   tabelas, inteiro/texto, imprimir e repetição conforme a sintaxe aprovada.
+5. Construir a AST e combinar nós/campos com Andrey e Lucas. Guardar posições
+   para os diagnósticos. A AST deve representar cada comando e bloco.
+6. Reportar erros sintáticos com posições: estrutura/ordem incorreta,
+   comandos incompletos e delimitadores ausentes.
+7. Criar dois exemplos com erros sintáticos e seus testes.
+8. Validar os três exemplos corretos e ajustá-los à gramática definitiva.
+9. Entregar parser, AST, testes e seção de gramática do relatório.
+Concluído quando: exemplos válidos geram AST; inválidos têm erros localizados.
+
+ANDREY — SEMÂNTICA, SIMULAÇÃO E TABELA VERDADE
+1. Receber a AST combinada com Ana Paula e construir a tabela de símbolos.
+2. Registrar portas, instâncias, entradas, saídas e variáveis. Detectar
+   duplicações e identificadores não declarados.
+3. Validar tipos, valores de bit, existência/direção dos pinos, compatibilidade
+   das conexões e entradas obrigatórias sem ligação.
+4. Validar tabelas: quantidade e largura das linhas, combinações completas
+   e resultados coerentes, incluindo os dois casos de NOT.
+5. Detectar ciclos em circuitos combinacionais; definir com o grupo a regra
+   de múltiplos sinais ligados ao mesmo pino.
+6. Definir/implementar repetição, índices, impressão e declarações. Combinar
+   se ate inclui o limite e como as entradas indexadas são representadas.
+7. Simular o circuito completo na ordem das dependências e gerar a tabela
+   verdade percorrendo todas as combinações de entradas externas.
+8. Testar resultados conhecidos e erros semânticos com suas posições.
+9. Entregar módulos, testes e seção de funcionamento do relatório.
+Concluído quando: circuitos válidos geram resultados e inválidos são barrados.
+
+LUCAS OLIVEIRA — VERILOG E INTEGRAÇÃO
+1. Combinar a interface de geração com a AST e o circuito validado por Andrey.
+2. Gerar Verilog (.v): módulo, entradas/saídas, sinais, portas e conexões;
+   traduzir tabelas e repetições conforme a linguagem aprovada.
+3. Criar a CLI geral, como python dsl.py arquivo.circ --tabela ou --verilog.
+   A CLI de lexer.py apenas imprime tokens.
+4. Integrar leitura -> léxico -> parser/AST -> semântica -> simulação/geração.
+   Impedir etapas posteriores se houver erros; verificar scanner.errors.
+5. Unificar diagnósticos e códigos de saída. Testar o fluxo completo com os
+   três programas válidos e exemplos de erro de cada etapa.
+6. Organizar dependências e instruções de instalação/execução.
+7. Reunir seções dos colegas, exemplos e demonstrações no relatório em PDF.
+8. Montar o ZIP com fontes, dependências, instruções, exemplos e relatório;
+   testar em outro ambiente. Apenas link de repositório não atende à entrega.
+9. DOT/Graphviz é opcional no plano: implementar se houver tempo.
+Concluído quando: o conjunto gera saída útil e executa seguindo as instruções.
+
+LUIS — PRECISA FAZER ALGO MAIS?
+Não falta funcionalidade léxica obrigatória na proposta atual: tokens,
+posições, erros, recuperação, interface, CLI, exemplos e testes estão prontos.
+Falta confirmar a sintaxe com Ana Paula e ajustar o lexer se forem aprovados
+outros símbolos ou palavras. Depois, repetir os testes e acompanhar a
+integração. Aproveitar a seção técnica abaixo no relatório e preparar sua
+apresentação. O plano também prevê sua revisão do parser de Ana Paula.
+Você precisa saber explicar sua parte e o funcionamento geral, mas não
+precisa implementar os módulos dos colegas.
+
+ACORDOS DO GRUPO
+- Fixar sintaxe, tokens, AST e representação validada do circuito.
+- Definir limites de repetição, índices, tipos e regras de conexão.
+- Confirmar a validade sintática/semântica dos três exemplos atuais;
+  por enquanto eles só têm garantia de ausência de erros léxicos.
+- Reunir dois exemplos de erro sintático além do erro léxico existente.
+- Cada integrante prepara sua seção e sua fala; Lucas reúne a entrega.
+
+DOCUMENTAÇÃO TÉCNICA PRESERVADA
+==============================
+
+Lexer de circuitos lógicos
+
+Responsável: Luis Fabiano da Silva Oliveira.
+
+A pasta estava vazia; não havia parser, exemplos nem instruções AGENTS.md aplicáveis.
+Foram lidos os PDFs do plano e da especificação 2026-02. O plano orienta Python/PLY,
+conexões com seta, tabelas, tipos inteiro/bit e texto e uma estrutura repetitiva.
+A especificação exige também parser, saída útil e exemplos sintaticamente válidos.
+Esses requisitos são do projeto coletivo; aqui está implementada a parte léxica.
+
+Ana Paula: gramática, parser e AST. Andrey: semântica, simulação e tabela verdade.
+Lucas Oliveira: Verilog e integração. Não foram implementadas essas etapas.
+
+Instalar e executar
+
+Python 3.10 ou superior. Dentro desta pasta, no PowerShell:
+
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe lexer.py exemplos/01_and.circ
+.\.venv\Scripts\python.exe lexer.py exemplos/02_not.circ
+.\.venv\Scripts\python.exe lexer.py exemplos/03_repeticao.circ
+.\.venv\Scripts\python.exe lexer.py exemplos/04_erro_lexico.circ
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+Se PLY já estiver instalado, pode usar diretamente python.
+A CLI imprime tipo, valor Python (repr), linha e coluna. Retorno 0: sem erros
+léxicos; 1: erros léxicos; 2: falha ao ler o arquivo. Entrada UTF-8, com BOM
+opcional. Os testes usam unittest da biblioteca padrão. pypdf foi instalado
+apenas para ler os documentos e não é dependência do lexer.
+
+Sintaxe provisória
+
+A proposta deve ser alinhada com Ana Paula antes de ser considerada definitiva:
+
+circuito nome {
+    porta AND {
+        entrada a;
+        entrada b;
+        saida s;
+        tabela { 0, 0 -> 0; 0, 1 -> 0; 1, 0 -> 0; 1, 1 -> 1; }
+    }
+    entrada x = 1;
+    entrada y = 0;
+    porta g tipo AND;
+    conectar x -> g.a;
+    conectar y -> g.b;
+    saida resultado origem g.s;
+    texto mensagem = "Resultado";
+    inteiro quantidade = 4;
+    para i de 0 ate 3 { entrada sinais[i] = 0; }
+    imprimir mensagem;
+}
+
+porta NOME { ... } propõe a definição de um tipo; porta g tipo NOME;
+propõe a instância. AND e NOT são identificadores, com comportamento definido
+pelas tabelas. origem liga uma saída pública ao sinal. ; termina comandos
+simples; chaves delimitam blocos. A seta também separa entrada e saída nas
+tabelas. Parênteses estão disponíveis como tokens, sem produção definida.
+Não se usa a forma redundante conexao conectar.
+
+Os exemplos 01, 02 e 03 são sem erros léxicos. A validade sintática e
+semântica depende dos módulos dos colegas e da aprovação desta sintaxe.
+O exemplo 04 tem um @ inválido e demonstra recuperação. Os dois exemplos
+com erros sintáticos previstos na especificação pertencem à etapa do parser.
+
+Tabela de tokens
+
+| Nome | Padrão/regra | Exemplo |
+| --- | --- | --- |
+| CIRCUITO | palavra exata circuito | circuito demo |
+| PORTA | palavra exata porta | porta g |
+| ENTRADA | palavra exata entrada | entrada a |
+| SAIDA | palavra exata saida | saida s |
+| CONECTAR | palavra exata conectar | conectar x -> g.a |
+| TIPO | palavra exata tipo | tipo AND |
+| TABELA | palavra exata tabela | tabela {} |
+| ORIGEM | palavra exata origem | origem g.s |
+| IMPRIMIR | palavra exata imprimir | imprimir "oi" |
+| PARA | palavra exata para | para i |
+| DE | palavra exata de | de 0 |
+| ATE | palavra exata ate | ate 3 |
+| INTEIRO | palavra exata inteiro | inteiro n |
+| TEXTO | palavra exata texto | texto nome |
+| ID | [A-Za-z_][A-Za-z_0-9]*, exceto reservadas | entrada1, AND |
+| NUMBER | [0-9]+, convertido para int | 0, 42 |
+| STRING | aspas duplas, sem quebra física de linha | "ação" |
+| ARROW | -> | a -> b |
+| EQUALS | = | x = 1 |
+| LBRACE, RBRACE | {, } | { ... } |
+| LPAREN, RPAREN | (, ) | (x) |
+| LBRACKET, RBRACKET | [, ] | sinais[i] |
+| COMMA | , | 0, 1 |
+| DOT | . | g.a |
+| SEMI | ; | entrada a; |
+
+Maiúsculas e minúsculas são distintas. entrada é reservada; entrada1,
+Entrada e AND são IDs. Nomes usam ASCII; textos e comentários aceitam
+Unicode. Não se propõem números negativos, decimais ou aspas simples.
+1.5 produz NUMBER, DOT, NUMBER; o parser decide onde essa sequência cabe.
+Restringir números a bits é tarefa semântica. 12abc é um único erro léxico.
+
+Espaços e tabulações são ignorados. CRLF e CR são normalizados para LF.
+Linhas e colunas começam em 1; tab conta como um caractere. lexpos aponta
+para o texto normalizado. Comentários # ..., // ... e /* ... */ não
+produzem tokens; blocos não são aninhados. Quebras nos comentários contam.
+
+STRING retorna texto sem aspas e aceita somente os escapes \n, \r,
+\t, \" e \\. Escape desconhecido é reportado e a string inteira
+é descartada até a aspa final. Texto não terminado é descartado até a
+quebra física ou EOF; a próxima linha continua sendo analisada.
+Comentário não terminado consome até EOF. Caractere desconhecido é reportado
+e consumido individualmente. A recuperação sempre avança para evitar loops.
+
+Integração com Ana Paula
+
+from lexer import tokens, build_lexer
+
+scanner = build_lexer()
+scanner.input(fonte)
+lista = list(scanner)
+if scanner.errors:
+    for erro in scanner.errors:
+        print(erro)
+else:
+    # Após definir as produções e criar o parser com ply.yacc:
+    # ast = parser.parse(fonte, lexer=scanner, tracking=True)
+    pass
+
+O trecho é um modelo, não um parser completo. Recomenda-se a primeira
+passagem para impedir que uma recuperação léxica seja confundida com
+aceitação do arquivo completo pelo parser. A segunda passagem via parse
+chama input e reinicia o lexer.
+
+A instância oferece input(), token(), iteração, lineno e lexpos para PLY.
+Cada token contém type, value, lineno, lexpos e column. token.lexer aponta
+para CircuitLexer. errors contém message, sequence, lineno e column.
+input(nova_fonte) limpa erros e reinicia linha, posição e estado, inclusive
+se o arquivo anterior não chegou ao fim. Instâncias são independentes.
+Importar o módulo não executa demonstração nem lê arquivos.
+
+Ordem incorreta e delimitadores fora de lugar pertencem ao parser.
+Identificadores não declarados, tipos e conexões inválidas pertencem à
+semântica. São sequências lexicamente reconhecíveis e não geram erro aqui.
+
+Seção para o relatório e explicação em aula
+
+O analisador léxico transforma o código-fonte em uma sequência de tokens.
+Cada token representa uma categoria como identificador, número, texto,
+palavra reservada ou delimitador. O módulo usa PLY para reconhecer padrões,
+descarta espaços e comentários e registra a posição de cada token.
+Uma tabela diferencia palavras reservadas de identificadores: entrada é uma
+palavra da linguagem, enquanto entrada1 é um nome escolhido pelo programador.
+Inteiros são convertidos em valores numéricos e textos têm suas aspas
+removidas e escapes interpretados. Erros são registrados com a sequência
+inválida, linha e coluna. A recuperação sempre avança, permitindo continuar
+sem repetir indefinidamente a falha. Os tokens alimentam o parser.
+
+Para apresentar, mostre conectar x -> g.a;: CONECTAR, ID, ARROW, ID, DOT,
+ID, SEMI. Execute o exemplo 04: @ gera erro, mas o número seguinte é lido.
+Explique que um nome inexistente ainda é um ID válido: só a semântica sabe
+se foi declarado. O lexer reconhece peças; o parser organiza a estrutura;
+a semântica verifica o significado e as conexões.
+
+Alinhamento pendente
+
+- Ana Paula: palavras e nomes de tokens, ponto e vírgula, definição e
+  instância de porta, uso de origem e forma das tabelas.
+- Ana Paula e Andrey: índices, expansão da repetição e inclusão do limite ate.
+- Grupo: ASCII em nomes, distinção de maiúsculas, comentários e escapes.
+- Andrey: bits, tabelas completas, duplicações, pinos, conexões e ciclos.
+- Lucas: CLI geral, saída útil e empacotamento; a CLI atual só lista tokens.

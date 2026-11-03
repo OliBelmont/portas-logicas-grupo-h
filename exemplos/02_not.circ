@@ -1,0 +1,13 @@
+# Tabela completa do NOT.
+circuito exemplo_not {
+    porta NOT {
+        entrada a;
+        saida s;
+        tabela { 0 -> 1; 1 -> 0; }
+    }
+    entrada chave = 0;
+    porta inversor tipo NOT;
+    conectar chave -> inversor.a;
+    saida resultado origem inversor.s;
+    imprimir "Inversão";
+}
