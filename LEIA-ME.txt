@@ -1,11 +1,8 @@
 LEIA-ME — DIVISÃO DO TRABALHO E PRÓXIMOS PASSOS
 ================================================
-
-Este diretório contém a entrega léxica de Luis. As tarefas abaixo descrevem
-as responsabilidades dos colegas; podem existir avanços nas pastas deles.
-
+.
 ANA PAULA — GRAMÁTICA, PARSER E AST
-1. Confirmar com o grupo a sintaxe: palavras, delimitadores, definição e
+1. Sintaxe: palavras, delimitadores, definição e
    instância de portas, tabelas, origem, índices e repetição.
 2. Documentar a gramática livre de contexto (GLC/EBNF).
 3. Criar parser.py usando PLY yacc e importar tokens e build_lexer de lexer.py.
@@ -55,15 +52,6 @@ LUCAS OLIVEIRA — VERILOG E INTEGRAÇÃO
 9. DOT/Graphviz é opcional no plano: implementar se houver tempo.
 Concluído quando: o conjunto gera saída útil e executa seguindo as instruções.
 
-LUIS — PRECISA FAZER ALGO MAIS?
-Não falta funcionalidade léxica obrigatória na proposta atual: tokens,
-posições, erros, recuperação, interface, CLI, exemplos e testes estão prontos.
-Falta confirmar a sintaxe com Ana Paula e ajustar o lexer se forem aprovados
-outros símbolos ou palavras. Depois, repetir os testes e acompanhar a
-integração. Aproveitar a seção técnica abaixo no relatório e preparar sua
-apresentação. O plano também prevê sua revisão do parser de Ana Paula.
-Você precisa saber explicar sua parte e o funcionamento geral, mas não
-precisa implementar os módulos dos colegas.
 
 ACORDOS DO GRUPO
 - Fixar sintaxe, tokens, AST e representação validada do circuito.
@@ -75,19 +63,6 @@ ACORDOS DO GRUPO
 
 DOCUMENTAÇÃO TÉCNICA PRESERVADA
 ==============================
-
-Lexer de circuitos lógicos
-
-Responsável: Luis Fabiano da Silva Oliveira.
-
-A pasta estava vazia; não havia parser, exemplos nem instruções AGENTS.md aplicáveis.
-Foram lidos os PDFs do plano e da especificação 2026-02. O plano orienta Python/PLY,
-conexões com seta, tabelas, tipos inteiro/bit e texto e uma estrutura repetitiva.
-A especificação exige também parser, saída útil e exemplos sintaticamente válidos.
-Esses requisitos são do projeto coletivo; aqui está implementada a parte léxica.
-
-Ana Paula: gramática, parser e AST. Andrey: semântica, simulação e tabela verdade.
-Lucas Oliveira: Verilog e integração. Não foram implementadas essas etapas.
 
 Instalar e executar
 
