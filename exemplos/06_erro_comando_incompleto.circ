@@ -1,0 +1,6 @@
+// Erro sintático: conexão incompleta (falta o destino, linha 4).
+circuito erro_incompleto {
+    entrada x = 1;
+    conectar x -> ;
+    imprimir "fim";
+}
