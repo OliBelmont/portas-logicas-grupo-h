@@ -1,3 +1,5 @@
+PLANO INICIAL DO GRUPO — para instalação e demonstração, consulte README.md.
+
 LEIA-ME — DIVISÃO DO TRABALHO E PRÓXIMOS PASSOS
 ================================================
 .

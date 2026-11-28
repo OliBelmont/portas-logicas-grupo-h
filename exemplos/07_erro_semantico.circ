@@ -1,0 +1,4 @@
+circuito origem_invalida {
+    entrada x = 1;
+    saida resultado origem inexistente;
+}

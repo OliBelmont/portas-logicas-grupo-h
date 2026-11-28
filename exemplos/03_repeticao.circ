@@ -1,4 +1,4 @@
-/* Alinhar repetição e índices com o grupo. */
+/* Repetição com índices e limite final inclusivo. */
 circuito entradas_repetidas {
     texto mensagem = "Entradas do circuito";
     inteiro quantidade = 4;

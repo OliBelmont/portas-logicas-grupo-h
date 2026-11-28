@@ -1,6 +1,6 @@
-# Gramática da DSL de circuitos (proposta) — Ana Paula Goetze
+# Gramática da DSL de circuitos — Ana Paula Goetze
 
-Proposta baseada na sintaxe provisória do `LEIA-ME.txt`. Os terminais são os
+Gramática implementada em `parser.py`. Os terminais são os
 tokens de `lexer.py`; palavras entre aspas são palavras reservadas.
 
 ## EBNF
@@ -46,7 +46,7 @@ sinal           = ID [ "[" expr "]" ] [ "." ID ] ;
 expr            = NUMBER | ID ;
 ```
 
-## Decisões desta proposta (a confirmar com o grupo)
+## Decisões da linguagem
 
 | Tema | Proposta |
 | --- | --- |
@@ -55,7 +55,7 @@ expr            = NUMBER | ID ;
 | `origem` | Só em `saida NOME origem sinal;`. |
 | Tabela | Só dentro de `porta NOME { ... }`; linhas `bits -> bits;`. Número de linhas/largura é validado na semântica (Andrey). |
 | Expressões | Apenas `NUMBER` ou `ID` (sem aritmética) — suficiente para `para i de 0 ate 3` e `sinais[i]`. |
-| Repetição | `para` aceita qualquer comando no bloco, inclusive aninhado. Se `ate` inclui o limite e a expansão ficam para Andrey. |
+| Repetição | `para` aceita qualquer comando no bloco, inclusive aninhado. A semântica expande os comandos com limite inclusivo e valida quais declarações são permitidas no bloco. |
 | Parênteses | `LPAREN`/`RPAREN` não têm produção; usar um deles hoje gera erro sintático. |
 | Posição | Todo nó da AST guarda `linha` e `coluna` do primeiro token. |
 

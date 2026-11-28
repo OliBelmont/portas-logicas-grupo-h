@@ -1,4 +1,4 @@
-// Sintaxe provisória: exemplo sem erros léxicos.
+// Tabela completa da porta AND.
 circuito exemplo_and {
     porta AND {
         entrada a;
