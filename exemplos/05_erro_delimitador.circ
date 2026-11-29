@@ -1,0 +1,6 @@
+// Erro sintático: falta o ';' ao final da declaração de entrada (linha 3).
+circuito erro_delimitador {
+    entrada x = 1
+    porta g tipo NOT;
+    saida resultado origem g.s;
+}

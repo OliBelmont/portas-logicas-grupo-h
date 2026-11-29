@@ -1,0 +1,10 @@
+/* Repetição com índices e limite final inclusivo. */
+circuito entradas_repetidas {
+    texto mensagem = "Entradas do circuito";
+    inteiro quantidade = 4;
+    para i de 0 ate 3 {
+        entrada sinais[i] = 0;
+    }
+    saida resultado origem sinais[0];
+    imprimir mensagem;
+}
